@@ -28,3 +28,22 @@ jobs:
           context: .
           push: true
           tags: jananisan06/my-first-website:latest
+
+      - name: Pull Docker Image
+        run: docker pull jananisan06/my-first-website:latest
+
+      - name: Run Docker Container
+        run: |
+          docker run -d -p 8080:80 --name my-website jananisan06/my-first-website:latest
+
+      - name: Test Website
+        run: |
+          for i in {1..10}; do
+            if curl --fail http://localhost:8080 | grep -q "Hello! Welcome to My Website"; then
+              echo "Website is running successfully!"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs my-website
+          exit 1
